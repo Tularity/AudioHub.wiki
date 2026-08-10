@@ -116,13 +116,15 @@ What works today, on a test-signing machine:
   exactly once, with no double attenuation. Calibration against real hardware
   matched the expected decibel table to within 0.000 dB across 20 points in each
   direction.
+- Driver Verifier passes. An earlier soak produced repeatable bugchecks; three
+  distinct IRQL defects were found and fixed, and a ten-minute soak under the
+  same standard flag set now completes with no bugcheck.
 
 What does not:
 
 - **It is not formally signed.** Shipping it would require an EV certificate and
   attestation signing, which is out of scope. With Secure Boot on and test
   signing off — i.e. an ordinary machine — the driver is refused.
-- Driver Verifier does not yet pass; a soak run produced repeatable bugchecks.
 - Renaming a peer **cannot** be done in place on Windows. Endpoint names are
   cached by the property store, and the only mechanism that forces a refresh
   marks the endpoint absent and steals the user's default selection — which is
@@ -167,6 +169,6 @@ character.
 |---|---|---|
 | Share mode | Yes | Yes |
 | Mode A (driverless) | Yes, 14.2+ for system audio | Yes, 10 2004+ preferred backend |
-| Mode B (virtual devices) | **Yes** — user-space plugin | **Development only** — kernel driver, unsigned |
+| Mode B (virtual devices) | **Yes** — user-space plugin | **Unsigned** — kernel driver works on a test-signing machine; end users cannot install it |
 | Third-party bridge card | BlackHole | VB-Cable |
 | Per-peer device rename in place | Yes | No — platform limitation |
