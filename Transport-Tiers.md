@@ -74,6 +74,42 @@ Upgrading back to Tier 0 happens at the next stream open, never mid-stream.
 
 ---
 
+## The tunnel address
+
+Each peer's detail page has a **tunnel address** field. It is the one place a
+`ws://` address is *stored*; typing one into "add a peer" works for that
+connection and is forgotten on reconnect, because the service deliberately does
+not persist an address it was handed in passing.
+
+| Field contents | What happens |
+|---|---|
+| **Empty** | direct connection to the `IP:port` recorded at pairing time |
+| **`ws://host[:port][/path]`** | the connection is wrapped in a WebSocket, for tunnels that forward HTTP only |
+
+Three consequences worth having in front of you before you fill it in:
+
+**It overrides the tier picker for outbound connections.** With an address set,
+anything this machine dials uses the single-connection multiplex, whatever the
+four buttons above say. The UI states this rather than leaving the picker
+looking effective; to get the picker back, clear the field.
+
+**Tier 2 does not require it.** The multiplex is selectable on its own — without
+an address it multiplexes over plain TCP, with one it multiplexes inside a
+WebSocket. Both are Tier 2. The address is about *what the tunnel will carry*,
+not about unlocking the tier.
+
+**`wss://` is not supported in this build.** There is no TLS client compiled in.
+Point the field at the tunnel's cleartext entrance, or terminate TLS locally in
+front of it. The field says so rather than reporting the address as
+unparseable — "unsupported" and "malformed" send you looking in different
+places.
+
+Pairing cannot be performed over a tunnel. Pair over `IP:port` first, then set
+the tunnel address; see
+[Discovery and Pairing](Discovery-and-Pairing#pairing).
+
+---
+
 ## What degradation costs
 
 ### The measured cost: ~0.6 s of silence

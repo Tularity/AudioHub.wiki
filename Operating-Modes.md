@@ -46,14 +46,57 @@ a driver, nothing can inject a new entry into the system's *input* device list.
 So mode A offers two things:
 
 - Monitoring and recording inside AudioHub itself — always available.
-- **Bridging to a third-party signed virtual sound card** (BlackHole on macOS,
-  VB-Cable on Windows). AudioHub writes the peer's microphone into that card's
-  playback side; any application selecting that card's input side is then
-  hearing the peer's microphone.
+- **Bridging to a third-party signed virtual sound card**, described next.
 
-AudioHub does not install these drivers and does not bundle them. If one is
-detected, the option becomes selectable; if not, it is greyed out with a link to
-the vendor.
+### The capture backend
+
+Sending system audio needs a capture backend, and there is more than one. The
+picker offers **Auto**, which asks the service to take the best available one,
+and it can be pinned per peer. Which backends exist and what each costs is
+platform-specific — see
+[system audio capture](Platform-Notes#system-audio-capture).
+
+Two properties hold on every backend: the capture is a **side tap**, so this
+machine's output device and its volume are untouched, and **you are never asked
+to switch your system output to some virtual device**. That workflow is a
+project-wide red line, not an omission.
+
+One backend is worth knowing about before you pick it: Windows *device*
+loopback taps after the mixer, so it also captures AudioHub's own playback. With
+audio flowing both ways that is a feedback path. The process-exclusion backend
+does not have this problem and is preferred where it is available.
+
+---
+
+## Bridging to a third-party virtual cable
+
+The only way a driverless install can put the peer's microphone in front of
+*other* applications: write it into a virtual sound card that someone else
+signed and shipped.
+
+**How it works.** AudioHub writes the peer's microphone into the chosen card's
+**playback** side. Any application that selects that card's **input** side is
+then listening to the peer's microphone. AudioHub is a producer on one end of a
+loopback cable that already exists on your machine.
+
+| Platform | Card |
+|---|---|
+| macOS | [BlackHole](https://existential.audio/blackhole/) |
+| Windows | [VB-Cable](https://vb-audio.com/Cable/) |
+
+**AudioHub neither installs nor bundles them.** They are third-party drivers
+with their own signatures and their own maintenance; shipping someone else's
+kernel-adjacent code inside this app is not a trade worth making. Install one,
+restart AudioHub, and it becomes selectable. If none is detected the option is
+greyed out with a link to the vendor — no nagging, no "install now" button.
+
+**Which card is chosen is a per-peer setting**, on the peer's card, not a global
+one. The set of detected cards is global; the choice is not.
+
+If a card that was selected is no longer detected — uninstalled, or the driver
+failed to load — the bridge is not silently skipped. The card stays in the list
+marked as missing, and the UI says the path will not be bridged until you pick
+another one or reinstall it.
 
 ---
 

@@ -34,12 +34,15 @@ Two deliberate non-goals shape everything else:
 
 | Page | What it covers |
 |---|---|
-| **[Operating Modes](Operating-Modes)** | Share mode, consumer mode A (driverless), consumer mode B (virtual device), and why exactly one may be active |
-| **[Transport Tiers](Transport-Tiers)** | Tier 0 (UDP) / Tier 1 (TCP media) / Tier 2 (single-connection multiplex), when each is used and what it costs |
+| **[Operating Modes](Operating-Modes)** | Share mode, consumer mode A (driverless), consumer mode B (virtual device), why exactly one may be active, and bridging to a third-party virtual cable |
+| **[Discovery and Pairing](Discovery-and-Pairing)** | Ports, what the local-network broadcast contains, fingerprints, the PIN exchange, and what unpairing removes |
+| **[Transport Tiers](Transport-Tiers)** | Tier 0 (UDP) / Tier 1 (TCP media) / Tier 2 (single-connection multiplex), when each is used, what it costs, and the tunnel address |
 | **[Audio Quality](Audio-Quality)** | The six-rung quality ladder and how AUTO moves along it |
 | **[Latency](Latency)** | Measured end-to-end latency, where the milliseconds actually go, and how we measure them |
 | **[Volume](Volume)** | Why loudness and slider numbers cannot both match across two machines |
-| **[Platform Notes](Platform-Notes)** | macOS permissions, Windows driver status |
+| **[Platform Notes](Platform-Notes)** | macOS permissions, system audio capture, Windows driver status |
+| **[Settings Reference](Settings-Reference)** | Startup at login, keyboard shortcuts, virtual device options, config paths |
+| **[Web Access](Web-Access)** | Driving AudioHub from a browser, and why "local only" is locked |
 | **[Glossary](Glossary)** | Jitter buffer, underrun, PLC, tier, taper, and friends |
 
 ---
