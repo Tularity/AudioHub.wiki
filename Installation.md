@@ -19,14 +19,12 @@ separate driver action you may never need.
 
 | Platform | File | Contains |
 |---|---|---|
-| macOS | `AudioHub-1.0.0-dev.dmg` | `Install AudioHub.pkg`, `Uninstall AudioHub.app`, `Read Me.txt` |
-| Windows | `AudioHub_1.0.0_x64-setup-dev.exe` | The app, the service, the CLI, and the driver files (not installed) |
+| macOS | `AudioHub-1.0.0.dmg` | `Install AudioHub.pkg`, `Uninstall AudioHub.app`, `Read Me.txt` |
+| Windows | `AudioHub_1.0.0_x64-setup.exe` | The app, the service, the CLI, and the driver files (not installed) |
 
-The `-dev` suffix is deliberate. The build scripts rename any artifact that was
-not signed with real certificates so an unsigned build can never quietly take
-the place of a signed one. The release itself is a normal release, not a
-pre-release: 1.0.0 is finished, it is simply unsigned, and those are different
-statements.
+This is a normal release, not a pre-release: 1.0.0 is finished. It is simply
+unsigned, and those are different statements — see below for what each operating
+system does about that.
 
 Keep the macOS `.dmg`. The uninstaller is on the disk image and is never copied
 to your disk — see [Uninstalling](Uninstalling).
@@ -140,7 +138,7 @@ Requires 64-bit Windows. The installer is per-machine.
 
 ### Running the installer
 
-1. Run `AudioHub_1.0.0_x64-setup-dev.exe`.
+1. Run `AudioHub_1.0.0_x64-setup.exe`.
 2. SmartScreen blocks it — *Windows protected your PC* — because the installer
    is unsigned. Choose **More info**, then **Run anyway**.
 3. Accept the UAC prompt. This is a per-machine install; it writes to

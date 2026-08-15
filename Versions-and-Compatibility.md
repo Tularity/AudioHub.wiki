@@ -175,8 +175,9 @@ from the driver. Details in [Virtual Driver](Virtual-Driver#on-windows-this-will
 
 The macOS `.dmg` is ad-hoc signed and not notarised. The Windows installer is
 unsigned. Gatekeeper and SmartScreen will each block their platform's build until
-you explicitly override it, and both artifacts are named with a `-dev` suffix so
-an unsigned build can never quietly stand in for a signed one.
+you explicitly override it. Nothing in the filename says so — the artifacts carry
+the plain product name — so the signature is the only thing that distinguishes a
+signed build from an unsigned one.
 
 What that means, and how to decide whether to override it, is on
 [Installation](Installation#is-this-safe-to-override).
